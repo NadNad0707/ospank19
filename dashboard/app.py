@@ -434,6 +434,7 @@ def judul_kolom(nama):
     return hasil
 
 
+
 def tabel(data, height=None):
     """Tabel seragam dengan header Title Case dan rata kanan."""
     data = data.copy()
@@ -467,13 +468,15 @@ def tabel(data, height=None):
         ])
     )
 
-    st.dataframe(
-        styler,
-        hide_index=True,
-        height=height,
-        width="stretch"
-    )
+    kwargs = {
+        "hide_index": True,
+        "width": "stretch",
+    }
 
+    if isinstance(height, (int, float)) and not isinstance(height, bool) and height > 0:
+        kwargs["height"] = int(height)
+
+    st.dataframe(styler, **kwargs)
 
 def tema(f, h=420, **kw):
     f.update_layout(
