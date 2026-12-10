@@ -855,91 +855,66 @@ def tabel(data, height=None):
     st.dataframe(styler, **kwargs)
 
 
-def tema(f, h=420, **kw):
-    """
-    Tema grafik Deep Ocean Scientific.
-    Digunakan untuk grafik deret waktu, scatter, dan bar.
-    Peta tematik tetap menggunakan colorscale ilmiah masing-masing.
-    """
 
-    f.update_layout(
-        template="plotly_dark",
-        colorway=[
-            "#28C7D8",
+def tema(f, tinggi=None, **kw):
+    """Tema Plotly Deep Ocean Scientific."""
+
+    layout = {
+        "template": "plotly_dark",
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "#102A3A",
+        "font": {
+            "family": "Arial, sans-serif",
+            "color": "#DCEAF2",
+            "size": 12,
+        },
+        "colorway": [
+            "#39C5BB",
+            "#4DA3FF",
             "#F4A261",
-            "#43C6AC",
-            "#F07178",
             "#A78BFA",
-            "#E9C46A",
-            "#5CC8FF",
-            "#A3BE8C"
+            "#E76F51",
+            "#8ED1C6",
         ],
-        height=h,
-        margin=dict(l=15, r=15, t=55, b=15),
+        "margin": dict(l=45, r=25, t=65, b=45),
+        "hoverlabel": {
+            "bgcolor": "#17384B",
+            "bordercolor": "#39C5BB",
+            "font": {
+                "color": "#F2F7FA",
+                "size": 12,
+            },
+        },
+        "legend": {
+            "bgcolor": "rgba(0,0,0,0)",
+            "font": {"color": "#DCEAF2"},
+        },
+        "xaxis": {
+            "gridcolor": "rgba(160,190,205,0.15)",
+            "zerolinecolor": "rgba(160,190,205,0.25)",
+            "linecolor": "rgba(160,190,205,0.3)",
+            "tickfont": {"color": "#B8CCD8"},
+            "title_font": {"color": "#DCEAF2"},
+        },
+        "yaxis": {
+            "gridcolor": "rgba(160,190,205,0.15)",
+            "zerolinecolor": "rgba(160,190,205,0.25)",
+            "linecolor": "rgba(160,190,205,0.3)",
+            "tickfont": {"color": "#B8CCD8"},
+            "title_font": {"color": "#DCEAF2"},
+        },
+    }
 
-        font=dict(
-            family="Arial, sans-serif",
-            size=12,
-            color="#D8EAF0"
-        ),
+    if tinggi is not None:
+        layout["height"] = tinggi
 
-        title=dict(
-            font=dict(
-                size=17,
-                color="#EAF7FA"
-            ),
-            x=0.02,
-            xanchor="left"
-        ),
+    # Parameter pemanggilan seperti title, barmode, dan sebagainya
+    # akan menimpa default jika memiliki nama yang sama.
+    layout.update(kw)
 
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#102A3A",
-
-        legend=dict(
-            orientation="h",
-            y=-0.22,
-            x=0,
-            bgcolor="rgba(8, 27, 40, .55)",
-            bordercolor="rgba(120, 190, 210, .16)",
-            borderwidth=1,
-            font=dict(
-                color="#C9E1E8",
-                size=11
-            )
-        ),
-
-        hoverlabel=dict(
-            bgcolor="#0B2637",
-            bordercolor="#28C7D8",
-            font=dict(
-                color="#F1FAFC",
-                size=12
-            )
-        ),
-
-        xaxis=dict(
-            showgrid=True,
-            gridcolor="rgba(160, 205, 220, .12)",
-            zerolinecolor="rgba(160, 205, 220, .25)",
-            linecolor="rgba(160, 205, 220, .25)",
-            tickfont=dict(color="#BBD3DC"),
-            title_font=dict(color="#D8EAF0")
-        ),
-
-        yaxis=dict(
-            showgrid=True,
-            gridcolor="rgba(160, 205, 220, .12)",
-            zerolinecolor="rgba(160, 205, 220, .25)",
-            linecolor="rgba(160, 205, 220, .25)",
-            tickfont=dict(color="#BBD3DC"),
-            title_font=dict(color="#D8EAF0")
-        ),
-
-        **kw
-    )
+    f.update_layout(**layout)
 
     return f
-
 
 def bulan_axis(f):
     f.update_xaxes(
