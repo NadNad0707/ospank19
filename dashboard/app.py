@@ -1,10 +1,18 @@
-
 """
 OS3002 - Oseanografi Pantai
 Dashboard: Selat Ombai dan Laut Sawu (2005-2024)
 
 Oceanographic Research Dashboard
 Seluruh data dan angka dibaca dari folder data/derived.
+
+Kebutuhan minimal (requirements.txt):
+    streamlit>=1.50
+    pandas>=2.1
+    numpy
+    plotly
+    xarray
+    netCDF4
+    pyyaml
 """
 
 import re
@@ -355,6 +363,16 @@ def cfg():
         return yaml.safe_load(f)
 
 
+@st.cache_data
+def manual():
+    """Membaca prediksi/data_manual.yaml; kosong jika file tidak ada."""
+    p = ROOT / "prediksi/data_manual.yaml"
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
 def teks(p, bawaan=""):
     p = Path(p)
     return p.read_text(encoding="utf-8") if p.exists() else bawaan
@@ -433,6 +451,7 @@ def judul_kolom(nama):
 
     return hasil
 
+
 def tabel(data, height=None):
     """Menampilkan tabel dengan format seragam."""
 
@@ -491,7 +510,8 @@ def tabel(data, height=None):
             kwargs["height"] = int(height)
 
     st.dataframe(styler, **kwargs)
-    
+
+
 def tema(f, h=420, **kw):
     f.update_layout(
         template="plotly_white",
@@ -593,7 +613,6 @@ sj = ko[
 ].set_index("variabel")
 
 trs = csv(DN / "transpor_ombai_statistik.csv").iloc[0]
-kor = csv(DM / "korelasi_dmi_kotak.csv")
 
 
 # ================================================================
@@ -811,7 +830,7 @@ with tab[1]:
             t = c3.select_slider(
                 "Bulan",
                 w,
-                value=w[-5],
+                value=w[-5] if len(w) >= 5 else w[-1],
                 format_func=nama_bulan
             )
 
@@ -924,12 +943,16 @@ with tab[2]:
             "Lokasi",
             list(KOTAK),
             default=[
-                "pantai_sel_sumba",
-                "selat_sumba",
-                "sawu_tengah"
+                x for x in
+                ["pantai_sel_sumba", "selat_sumba", "sawu_tengah"]
+                if x in KOTAK
             ],
             format_func=KOTAK.get
         )
+
+        if not k:
+            st.warning("Pilih minimal satu lokasi.")
+            k = [list(KOTAK)[0]]
 
         bul = csv(DM / "bulanan_kotak.csv", parse_dates=["bulan"])
 
@@ -1003,7 +1026,7 @@ with tab[2]:
         lok = c[0].selectbox(
             "Lokasi",
             list(KOTAK),
-            index=3,
+            index=min(3, len(KOTAK) - 1),
             format_func=KOTAK.get
         )
 
@@ -1266,12 +1289,17 @@ with tab[2]:
             parse_dates=["bulan"]
         )
 
+        opsi_ue = [c_ for c_ in ue.columns if c_ != "bulan"]
+
         pl = st.multiselect(
             "Lokasi Arus Pasut",
-            [c for c in ue.columns if c != "bulan"],
+            opsi_ue,
             default=[
-                "Selat Ombai (Alor–Timor)",
-                "Selat Sumba (bagian sempit)"
+                o for o in [
+                    "Selat Ombai (Alor–Timor)",
+                    "Selat Sumba (bagian sempit)"
+                ]
+                if o in opsi_ue
             ]
         )
 
@@ -1348,7 +1376,7 @@ with tab[2]:
         cf = cf[
             (cf.fase.isin(["positif", "netral", "negatif"])) &
             (cf.musim == "SON")
-        ]
+        ].copy()
 
         cf["segmen"] = cf.segmen.map(SEG)
 
@@ -1384,18 +1412,19 @@ with tab[2]:
         rg = rg[
             rg.peubah == "DMI_SON"
         ].assign(
-            t=lambda d: d.koefisien / d.galat_baku
+            t=lambda d_: d_.koefisien / d_.galat_baku
         )
 
-        baca(
-            f"Angin ikut berubah saat IOD, tetapi efek lokalnya lemah "
-            f"secara statistik: kepekaan terhadap IOD "
-            f"{fmt(rg.koefisien.min(),2)}–{fmt(rg.koefisien.max(),2)} "
-            f"m²/s per °C dengan |t| hanya "
-            f"{fmt(rg.t.abs().min(),1)}–{fmt(rg.t.abs().max(),1)} "
-            f"(butuh ≈ 2,1). Pendinginan saat IOD positif jadi tidak "
-            f"hanya dijelaskan angin lokal."
-        )
+        if not rg.empty:
+            baca(
+                f"Angin ikut berubah saat IOD, tetapi efek lokalnya lemah "
+                f"secara statistik: kepekaan terhadap IOD "
+                f"{fmt(rg.koefisien.min(),2)}–{fmt(rg.koefisien.max(),2)} "
+                f"m²/s per °C dengan |t| hanya "
+                f"{fmt(rg.t.abs().min(),1)}–{fmt(rg.t.abs().max(),1)} "
+                f"(butuh ≈ 2,1). Pendinginan saat IOD positif jadi tidak "
+                f"hanya dijelaskan angin lokal."
+            )
 
 
 # ================================================================
@@ -1440,8 +1469,10 @@ with tab[3]:
 
     d = t[[c_ for c_ in kol if c_ in t.columns]].copy()
 
-    d["penjelasan"] = d.penjelasan.map(bersih)
-    d["rincian"] = d.rincian.map(bersih)
+    if "penjelasan" in d.columns:
+        d["penjelasan"] = d.penjelasan.map(bersih)
+    if "rincian" in d.columns:
+        d["rincian"] = d.rincian.map(bersih)
 
     d = d.rename(columns={
         "id": "ID",
@@ -1457,7 +1488,7 @@ with tab[3]:
         "penjelasan": "Penjelasan"
     })
 
-    d.columns = [judul_kolom(c) for c in d.columns]
+    d.columns = [judul_kolom(c_) for c_ in d.columns]
 
     war = lambda v: (
         "background-color:#D8F3DC"
@@ -1467,9 +1498,13 @@ with tab[3]:
         else ""
     )
 
+    styler = d.style
+
+    if "Status" in d.columns:
+        styler = styler.map(war, subset=["Status"])
+
     styler = (
-        d.style
-        .map(war, subset=["Status"])
+        styler
         .set_properties(**{"text-align": "right"})
         .set_table_styles([
             {
@@ -1697,20 +1732,23 @@ with tab[5]:
 
     Kz = a.number_input(
         "Pengadukan Vertikal Kz (m²/s)",
-        value=float(kz2.Kz_m2_per_s),
+        min_value=1e-9,
+        value=max(float(kz2.Kz_m2_per_s), 1e-9),
         format="%.2e",
         step=1e-5
     )
 
     tau = b.number_input(
         "Waktu Tempuh (hari)",
-        value=float(kz2.tau_hari),
+        min_value=1.0,
+        value=max(float(kz2.tau_hari), 1.0),
         step=5.0
     )
 
     h = c.number_input(
         "Tebal Lapisan Asin (m)",
-        value=float(kz2.h_hulu_m),
+        min_value=1.0,
+        value=max(float(kz2.h_hulu_m), 1.0),
         step=10.0
     )
 
@@ -1731,7 +1769,8 @@ with tab[5]:
             y=np.exp(
                 -kk * np.pi**2 * tau * 86400 / h**2
             ) * 100,
-            line=dict(width=3, color=PAL[0])
+            line=dict(width=3, color=PAL[0]),
+            name="Kurva"
         )
     )
 
@@ -1759,12 +1798,12 @@ with tab[5]:
 
     lat = a.number_input(
         "Lintang (°LS)",
+        min_value=0.5,
+        max_value=30.0,
         value=10.5
     )
 
-    man = yaml.safe_load(
-        open(ROOT / "prediksi/data_manual.yaml", encoding="utf-8")
-    ) or {}
+    man = manual()
 
     f0 = 2 * 7.2921e-5 * np.sin(np.deg2rad(lat))
 
@@ -1778,6 +1817,7 @@ with tab[5]:
 
     c1 = c.number_input(
         "Kecepatan Gelombang Internal c₁ (m/s)",
+        min_value=0.1,
         value=2.5,
         step=0.1
     )
@@ -1823,12 +1863,10 @@ with tab[6]:
     lk2 = csv(DA / "tabel_lokasi_penting.csv")
 
     lo = lk2[
-        lk2.lokasi.str.contains("Ombai")
+        lk2.lokasi.str.contains("Ombai", na=False)
     ].iloc[0]
 
-    man2 = yaml.safe_load(
-        open(ROOT / "prediksi/data_manual.yaml", encoding="utf-8")
-    ) or {}
+    man2 = manual()
 
     M0 = float(man2.get("M6") or 2.5)
 
