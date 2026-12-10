@@ -434,9 +434,18 @@ def judul_kolom(nama):
     return hasil
 
 def tabel(data, height=None):
-    """Tabel seragam dengan header Title Case dan rata kanan."""
+    """Menampilkan tabel dengan format seragam."""
+
+    if data is None:
+        st.warning("Data tabel tidak tersedia.")
+        return
 
     data = data.copy()
+
+    if data.empty:
+        st.info("Tidak ada data untuk ditampilkan.")
+        return
+
     data.columns = [judul_kolom(c) for c in data.columns]
 
     styler = (
@@ -467,21 +476,22 @@ def tabel(data, height=None):
         ])
     )
 
-    # Parameter dasar tabel
     kwargs = {
         "hide_index": True,
         "width": "stretch",
     }
 
-    # height hanya dikirim jika berupa angka positif
-    if (
-        isinstance(height, (int, float))
-        and not isinstance(height, bool)
-        and height > 0
-    ):
-        kwargs["height"] = int(height)
+    if height is not None:
+        if (
+            isinstance(height, (int, float))
+            and not isinstance(height, bool)
+            and np.isfinite(height)
+            and height > 0
+        ):
+            kwargs["height"] = int(height)
 
     st.dataframe(styler, **kwargs)
+    
 def tema(f, h=420, **kw):
     f.update_layout(
         template="plotly_white",
