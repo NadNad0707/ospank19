@@ -1,0 +1,94 @@
+{
+  "penanggung_jawab": "Raza",
+  "kelompok": 19,
+  "catatan_jalur": "Pengolahan ERA5 monthly means (bukan per jam).",
+  "tanggal_proses": "2026-12-09T09:18:30+00:00",
+  "domain_NWSE": [
+    -5,
+    115,
+    -14,
+    130
+  ],
+  "periode": [
+    2005,
+    2024
+  ],
+  "variabel_stres_di_berkas": [
+    "avg_iews",
+    "avg_inss"
+  ],
+  "indeks": {
+    "sumber_klasifikasi_IOD": "berkas tim: iod_years.csv",
+    "ambang_IOD_bila_dihitung_sendiri": 0.4,
+    "musim_puncak_bulan": [
+      9,
+      10,
+      11
+    ],
+    "ambang_ENSO": 0.5
+  },
+  "transpor_Ekman": {
+    "rho_air": 1.225,
+    "rho_laut": 1025.0,
+    "drag": "Large & Pond (1981), DOI belum diverifikasi",
+    "normal_pantai": "per sel, dari gradien fraksi daratan (global-land-mask) yang dihaluskan",
+    "segmen_kotak": {
+      "Sumba_selatan": [
+        118.8,
+        121.2,
+        -11.2,
+        -9.6
+      ],
+      "Sawu": [
+        121.4,
+        122.8,
+        -11.2,
+        -10.0
+      ],
+      "Timor_selatan": [
+        123.3,
+        127.0,
+        -11.5,
+        -9.3
+      ]
+    },
+    "jarak_pantai_deg": [
+      0.25,
+      1.0
+    ],
+    "segmen_hasil": {
+      "Sumba_selatan": {
+        "n_sel": 28,
+        "arah_normal_deg": 187.4035930872635,
+        "sebaran_deg": 23.238829204139396,
+        "catatan": []
+      },
+      "Sawu": {
+        "n_sel": 4,
+        "arah_normal_deg": 199.2613098523807,
+        "sebaran_deg": 39.04509945278305,
+        "catatan": [
+          "hanya 4 sel (< 10): pulau/pantai nyaris tak terselesaikan grid 0,25°",
+          "sebaran arah normal 39° (> 30°): pantai tidak homogen, pertimbangkan membagi segmen"
+        ]
+      },
+      "Timor_selatan": {
+        "n_sel": 45,
+        "arah_normal_deg": 154.58547651760546,
+        "sebaran_deg": 12.379659430197986,
+        "catatan": []
+      }
+    }
+  },
+  "skala_warna": {
+    "transpor_Ekman_maks_m2s": 7.5,
+    "Ekman_pumping_maks_m_per_hari": 1.4
+  },
+  "versi_paket": {
+    "xarray": "2025.12.0",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0"
+  }
+}

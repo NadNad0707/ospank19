@@ -1,0 +1,568 @@
+{
+  "dibuat_utc": "2026-12-09T09:18:15+00:00",
+  "folder_era5": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan",
+  "folder_indeks": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/Indeks_Iklim",
+  "era5": [
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/inst_2005-2024.nc",
+      "nama": "inst_2005-2024.nc",
+      "ukuran_MB": 3.915,
+      "diubah_utc": "2026-12-07T03:16:07+00:00",
+      "sha256": "e5768bd025bed68ee0254a71b78ad1a71775ba47a81f2d0b208918bfb5155148",
+      "atribut_global": {
+        "GRIB_centre": "ecmf",
+        "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
+        "GRIB_subCentre": "0",
+        "Conventions": "CF-1.7",
+        "institution": "European Centre for Medium-Range Weather Forecasts",
+        "history": "2026-12-07T02:12 GRIB to CDM+CF via cfgrib-0.9.15.1/ecCodes-2.48.2 with {\"source\": \"tmpdnzufu4d/data.grib\", \"filter_by_keys\": {\"stream\": [\"moda\"], \"stepType\": [\"avgua\"]}, \"encode_cf\": [\"parameter\", \"time\", \"geography\", \"vertical\"]}"
+      },
+      "dimensi": {
+        "valid_time": 240,
+        "latitude": 37,
+        "longitude": 61
+      },
+      "waktu": {
+        "koordinat": "valid_time",
+        "n": 240,
+        "n_unik": 240,
+        "awal": "2005-01-01 00:00:00",
+        "akhir": "2024-12-01 00:00:00",
+        "jam_stempel_asli": [
+          "00:00"
+        ]
+      },
+      "latitude": {
+        "n": 37,
+        "min": -14.0,
+        "max": -5.0,
+        "resolusi_deg": 0.25,
+        "urutan": "menurun"
+      },
+      "longitude": {
+        "n": 61,
+        "min": 115.0,
+        "max": 130.0,
+        "resolusi_deg": 0.25,
+        "urutan": "menaik"
+      },
+      "variabel": {
+        "u10": {
+          "long_name": "10 metre U wind component",
+          "standard_name": "unknown",
+          "satuan": "m s**-1",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": -9.042037963867188,
+          "maks": 9.00275707244873,
+          "rata2": -1.0034766382242197,
+          "simpangan": 3.8214481563929525,
+          "atribut_lain": {
+            "GRIB_paramId": "165",
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "u10",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "10 metre U wind component",
+            "GRIB_shortName": "10u",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "m s**-1",
+            "GRIB_surface": "0.0"
+          }
+        },
+        "v10": {
+          "long_name": "10 metre V wind component",
+          "standard_name": "unknown",
+          "satuan": "m s**-1",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": -4.915769577026367,
+          "maks": 7.514549255371094,
+          "rata2": 1.0078729361643415,
+          "simpangan": 1.6181397865685905,
+          "atribut_lain": {
+            "GRIB_paramId": "166",
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "v10",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "10 metre V wind component",
+            "GRIB_shortName": "10v",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "m s**-1",
+            "GRIB_surface": "0.0"
+          }
+        },
+        "msl": {
+          "long_name": "Mean sea level pressure",
+          "standard_name": "air_pressure_at_mean_sea_level",
+          "satuan": "Pa",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": 100383.75,
+          "maks": 101587.1875,
+          "rata2": 101014.05869782437,
+          "simpangan": 202.3506435117743,
+          "atribut_lain": {
+            "GRIB_paramId": "151",
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "air_pressure_at_mean_sea_level",
+            "GRIB_cfVarName": "msl",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "Mean sea level pressure",
+            "GRIB_shortName": "msl",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "Pa",
+            "GRIB_surface": "0.0"
+          }
+        },
+        "t2m": {
+          "long_name": "2 metre temperature",
+          "standard_name": "unknown",
+          "satuan": "K",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": 292.216796875,
+          "maks": 304.6011962890625,
+          "rata2": 300.36946718246645,
+          "simpangan": 1.0946793559500736,
+          "atribut_lain": {
+            "GRIB_paramId": "167",
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "t2m",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "2 metre temperature",
+            "GRIB_shortName": "2t",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "K",
+            "GRIB_surface": "0.0"
+          }
+        }
+      },
+      "domain_sesuai_konfigurasi": true
+    },
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/stres_2005-2024.nc",
+      "nama": "stres_2005-2024.nc",
+      "ukuran_MB": 1.754,
+      "diubah_utc": "2026-12-07T08:14:30+00:00",
+      "sha256": "1cc3264727a1a7c0f5163866ad21e4b310d21bb55402101309a44a1d18e5a72b",
+      "atribut_global": {
+        "GRIB_centre": "ecmf",
+        "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
+        "GRIB_subCentre": "0",
+        "Conventions": "CF-1.7",
+        "institution": "European Centre for Medium-Range Weather Forecasts",
+        "history": "2026-12-07T08:15 GRIB to CDM+CF via cfgrib-0.9.15.1/ecCodes-2.48.2 with {\"source\": \"tmptjihtynd/data.grib\", \"filter_by_keys\": {\"stream\": [\"moda\"], \"stepType\": [\"avgad\"]}, \"encode_cf\": [\"parameter\", \"time\", \"geography\", \"vertical\"]}"
+      },
+      "dimensi": {
+        "valid_time": 240,
+        "latitude": 37,
+        "longitude": 61
+      },
+      "waktu": {
+        "koordinat": "valid_time",
+        "n": 240,
+        "n_unik": 240,
+        "awal": "2005-01-01 06:00:00",
+        "akhir": "2024-12-01 06:00:00",
+        "jam_stempel_asli": [
+          "06:00"
+        ]
+      },
+      "latitude": {
+        "n": 37,
+        "min": -14.0,
+        "max": -5.0,
+        "resolusi_deg": 0.25,
+        "urutan": "menurun"
+      },
+      "longitude": {
+        "n": 61,
+        "min": 115.0,
+        "max": 130.0,
+        "resolusi_deg": 0.25,
+        "urutan": "menaik"
+      },
+      "variabel": {
+        "avg_iews": {
+          "long_name": "Time-mean eastward turbulent surface stress",
+          "standard_name": "unknown",
+          "satuan": "N m**-2",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": -0.9770917892456055,
+          "maks": 0.8798294067382812,
+          "rata2": -0.013299083882254242,
+          "simpangan": 0.06264308689133101,
+          "atribut_lain": {
+            "GRIB_paramId": "235041",
+            "GRIB_dataType": "fc",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgad",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "avg_iews",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "Time-mean eastward turbulent surface stress",
+            "GRIB_shortName": "avg_iews",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "N m**-2",
+            "GRIB_surface": "0.0"
+          }
+        },
+        "avg_inss": {
+          "long_name": "Time-mean northward turbulent surface stress",
+          "standard_name": "unknown",
+          "satuan": "N m**-2",
+          "dimensi": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "bentuk": [
+            240,
+            37,
+            61
+          ],
+          "dtype": "float32",
+          "persen_hilang": 0.0,
+          "min": -0.5198593139648438,
+          "maks": 0.5847043991088867,
+          "rata2": 0.010959583532333093,
+          "simpangan": 0.030590460679174696,
+          "atribut_lain": {
+            "GRIB_paramId": "235042",
+            "GRIB_dataType": "fc",
+            "GRIB_numberOfPoints": "2257",
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": "1",
+            "GRIB_stepType": "avgad",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": "0",
+            "GRIB_NV": "0",
+            "GRIB_Nx": "61",
+            "GRIB_Ny": "37",
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "avg_inss",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": "0.25",
+            "GRIB_iScansNegatively": "0",
+            "GRIB_jDirectionIncrementInDegrees": "0.25",
+            "GRIB_jPointsAreConsecutive": "0",
+            "GRIB_jScansPositively": "0",
+            "GRIB_latitudeOfFirstGridPointInDegrees": "-5.0",
+            "GRIB_latitudeOfLastGridPointInDegrees": "-14.0",
+            "GRIB_longitudeOfFirstGridPointInDegrees": "115.0",
+            "GRIB_longitudeOfLastGridPointInDegrees": "130.0",
+            "GRIB_missingValue": "3.4028234663852886e+38",
+            "GRIB_name": "Time-mean northward turbulent surface stress",
+            "GRIB_shortName": "avg_inss",
+            "GRIB_totalNumber": "0",
+            "GRIB_units": "N m**-2",
+            "GRIB_surface": "0.0"
+          }
+        }
+      },
+      "domain_sesuai_konfigurasi": true
+    }
+  ],
+  "indeks": [
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/Indeks_Iklim/dmi_2005_2024.csv",
+      "nama": "dmi_2005_2024.csv",
+      "ukuran_MB": 0.006,
+      "diubah_utc": "2026-12-07T02:33:50+00:00",
+      "sha256": "9f992993113b4cecf6988d7820dad7bfe2ad564ff999af2ae75b0e9504a673f6",
+      "baris": 240,
+      "kolom": [
+        "tahun",
+        "bulan",
+        "DMI",
+        "waktu"
+      ],
+      "tahun": [
+        2005,
+        2024
+      ],
+      "numerik": {
+        "DMI": {
+          "min": -0.757,
+          "maks": 0.964,
+          "rata2": 0.07910416666666667,
+          "hilang": 0
+        }
+      }
+    },
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/Indeks_Iklim/iod_years.csv",
+      "nama": "iod_years.csv",
+      "ukuran_MB": 0.001,
+      "diubah_utc": "2026-12-08T19:12:45+00:00",
+      "sha256": "99dd54594a062382093d756f994fbb741268e1b74e4d3a50c3dc7700b2dda6cd",
+      "baris": 20,
+      "kolom": [
+        "tahun",
+        "dmi_son",
+        "kelas_iod",
+        "oni_son",
+        "kelas_enso"
+      ],
+      "tahun": [
+        2005,
+        2024
+      ],
+      "numerik": {
+        "dmi_son": {
+          "min": -0.427,
+          "maks": 0.897,
+          "rata2": 0.09555,
+          "hilang": 0
+        },
+        "oni_son": {
+          "min": -1.54,
+          "maks": 2.28,
+          "rata2": -0.032999999999999995,
+          "hilang": 0
+        }
+      },
+      "kategori": {
+        "kelas_iod": {
+          "netral": 14,
+          "IOD+": 4,
+          "IOD-": 2
+        },
+        "kelas_enso": {
+          "El Nino": 7,
+          "La Nina": 7,
+          "netral": 6
+        }
+      }
+    },
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/Indeks_Iklim/klasifikasi_iod_dipakai_2005_2024.csv",
+      "nama": "klasifikasi_iod_dipakai_2005_2024.csv",
+      "ukuran_MB": 0.001,
+      "diubah_utc": "2026-12-09T05:51:41+00:00",
+      "sha256": "81e802866187406827241f21663681ffa14f2a35be3ad4cdcc20b0eb890e2d23",
+      "baris": 20,
+      "kolom": [
+        "tahun",
+        "DMI_SON",
+        "Nino34_SON",
+        "fase_IOD",
+        "kelas_ENSO",
+        "kategori"
+      ],
+      "tahun": [
+        2005,
+        2024
+      ],
+      "numerik": {
+        "DMI_SON": {
+          "min": -0.427,
+          "maks": 0.897,
+          "rata2": 0.09555,
+          "hilang": 0
+        },
+        "Nino34_SON": {
+          "min": -1.54,
+          "maks": 2.28,
+          "rata2": -0.032999999999999995,
+          "hilang": 0
+        }
+      },
+      "kategori": {
+        "fase_IOD": {
+          "netral": 14,
+          "positif": 4,
+          "negatif": 2
+        },
+        "kelas_ENSO": {
+          "El Nino": 7,
+          "La Nina": 7,
+          "netral": 6
+        },
+        "kategori": {
+          "netral": 14,
+          "IOD_bersama_ENSO": 5,
+          "IOD_murni": 1
+        }
+      }
+    },
+    {
+      "berkas": "/content/drive/MyDrive/Akademik/Ospan/Tubes/Data/ERA5_Bulanan/Indeks_Iklim/nino34_2005_2024.csv",
+      "nama": "nino34_2005_2024.csv",
+      "ukuran_MB": 0.006,
+      "diubah_utc": "2026-12-07T02:33:52+00:00",
+      "sha256": "4497cd10427e688c1533ea072bc48d5c7540968e10e2ea8d16194ab37e07e229",
+      "baris": 240,
+      "kolom": [
+        "tahun",
+        "bulan",
+        "Nino34",
+        "waktu"
+      ],
+      "tahun": [
+        2005,
+        2024
+      ],
+      "numerik": {
+        "Nino34": {
+          "min": -1.79,
+          "maks": 2.57,
+          "rata2": -0.012666666666666678,
+          "hilang": 0
+        }
+      }
+    }
+  ],
+  "catatan": [
+    "Jam stempel waktu asli berbeda antarberkas {'inst_2005-2024.nc': ['00:00'], 'stres_2005-2024.nc': ['06:00']}; diseragamkan ke tanggal 1 pukul 00:00 saat pengolahan.",
+    "ID dataset tidak tertulis di berkas NetCDF. Nilai berikut berasal dari konfigurasi unduhan: reanalysis-era5-single-levels-monthly-means (ERA5 monthly averaged data on single levels).",
+    "Tanggal unduh tidak tersimpan di berkas. Kolom diubah_utc (waktu berkas ditulis/disalin) hanya perkiraan, dan atribut global \"history\" berisi cap waktu konversi di CDS bila ada."
+  ]
+}
