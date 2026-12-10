@@ -1,0 +1,8 @@
+# data mentah & antara terlalu besar untuk GitHub (instruksi unduh ada di script)
+data/raw/*
+!data/raw/.gitkeep
+data/antara/*
+!data/antara/.gitkeep
+__pycache__/
+*.part
+.ipynb_checkpoints/

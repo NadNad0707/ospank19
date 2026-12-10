@@ -1,0 +1,24 @@
+# Environment Python Kelompok 19 (hanya channel conda-forge)
+name: ospan-k19
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - h5netcdf
+  - dask
+  - scipy
+  - matplotlib
+  - pyyaml
+  - requests
+  - gsw
+  - tabulate
+  - pip
+  - pip:
+      - "copernicusmarine>=2.0,<3"
+      - "argopy>=1.0"
+      - global-land-mask

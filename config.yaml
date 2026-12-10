@@ -1,0 +1,150 @@
+# =====================================================================
+#  KONFIGURASI KELOMPOK 19 - Selat Ombai dan Laut Sawu (OSPAN ITB)
+#  Semua script membaca file ini. Ubah angka DI SINI, jangan di script.
+#  Format kotak: [bujur_min, bujur_maks, lintang_min, lintang_maks]
+#  Lintang selatan ditulis NEGATIF (mis. 8 LS = -8).
+# =====================================================================
+
+periode:
+  mulai: "2005-01-01"
+  selesai: "2024-12-31"
+
+# ---------------------------------------------------------------------
+# Domain unduhan
+# ---------------------------------------------------------------------
+domain:
+  # SST OSTIA dan klorofil (Moke): wilayah kajian 119-126 BT, 8-11 LS + buffer
+  satelit: [118.0, 127.0, -12.0, -7.0]
+  # MUR resolusi tinggi (Moke) - hanya untuk analisis selat & front
+  mur: [118.8, 126.2, -11.2, -7.8]
+  mur_mulai: "2015-01-01"
+  mur_selesai: "2024-12-31"
+  # GLORYS bulanan 3D (Nadila): Laut Banda (hulu) s/d Laut Sawu (hilir)
+  glorys_utama: [118.0, 131.0, -12.0, -4.0]
+  glorys_kedalaman_maks: 2000      # meter
+  # Pintu masuk Pasifik (Laut Sulawesi timur / Mindanao) untuk T-S pembanding
+  glorys_pasifik: [124.0, 127.0, 3.0, 6.0]
+  # Argo: wilayah yang diambil
+  argo_wilayah:
+    - [118.0, 131.0, -12.0, -4.0]
+    - [124.0, 127.0, 3.0, 6.0]
+  argo_tekanan_maks: 2000
+
+# ---------------------------------------------------------------------
+# Penampang Selat Ombai (garis meridional / utara-selatan)
+# Titik laut di antara Alor (utara) dan Timor (selatan) dideteksi otomatis.
+# CEK gambar figures/nadila/00_cek_penampang_ombai.png setelah dijalankan.
+# ---------------------------------------------------------------------
+ombai:
+  bujur: 125.0
+  lintang_min: -9.4
+  lintang_maks: -8.0
+  lintang_acuan: -8.6        # titik yang pasti di tengah selat
+  kedalaman_maks: 5000
+  # Lapisan untuk transpor per lapisan (meter)
+  lapisan:
+    - [0, 150]
+    - [150, 700]
+    - [700, 5000]
+
+# ---------------------------------------------------------------------
+# Kotak analisis SST & klorofil (Moke)
+# jenis: selat (kandidat mixing pasut) / pantai (kandidat upwelling) / terbuka
+# CEK gambar figures/moke/00_peta_lokasi_kotak.png - geser bila kena daratan.
+# ---------------------------------------------------------------------
+kotak:
+  selat_ombai:         {batas: [124.55, 125.35, -8.85, -8.45], label: "Selat Ombai",           jenis: selat}
+  selat_sumba:         {batas: [119.40, 120.60, -9.15, -8.85], label: "Selat Sumba",           jenis: selat}
+  sawu_tengah:         {batas: [121.50, 123.50, -9.90, -9.30], label: "Laut Sawu tengah",      jenis: terbuka}
+  pantai_sel_sumba:    {batas: [119.20, 120.80, -10.90, -10.45], label: "Selatan Sumba",        jenis: pantai}
+  pantai_sel_sawu:     {batas: [121.40, 122.30, -11.00, -10.65], label: "Selatan P. Sawu",      jenis: pantai}
+  pantai_sel_timor:    {batas: [123.60, 124.60, -10.80, -10.30], label: "Selatan Timor",        jenis: pantai}
+
+# Kotak T-S (Nadila): hulu vs hilir
+kotak_ts:
+  pasifik: {batas: [124.0, 127.0, 3.0, 6.0],     label: "Pintu masuk Pasifik (Laut Sulawesi timur)"}
+  banda:   {batas: [126.0, 130.0, -7.0, -5.0],   label: "Laut Banda (hulu)"}
+  sawu:    {batas: [121.0, 124.0, -10.5, -9.0],  label: "Laut Sawu (hilir)"}
+
+# ---------------------------------------------------------------------
+# Musim (bulan)
+# ---------------------------------------------------------------------
+musim:
+  DJF: {bulan: [12, 1, 2], label: "Musim barat (DJF)"}
+  MAM: {bulan: [3, 4, 5],  label: "Peralihan I (MAM)"}
+  JJA: {bulan: [6, 7, 8],  label: "Musim timur (JJA)"}
+  SON: {bulan: [9, 10, 11], label: "Peralihan II (SON)"}
+
+# ---------------------------------------------------------------------
+# Indeks iklim
+# ---------------------------------------------------------------------
+iod:
+  bulan_klasifikasi: [9, 10, 11]   # rata-rata DMI Sep-Nov
+  ambang: 0.4                      # derajat C
+enso:
+  ambang: 0.5                      # ONI SON
+
+# ---------------------------------------------------------------------
+# Estimasi Kz (Nadila) - lihat docs/panduan_script_nadila.md
+# ---------------------------------------------------------------------
+kz:
+  # jendela kedalaman (m) untuk mencari ekstrem salinitas
+  jendela_smaks: [40, 350]     # salinitas maksimum lapisan termoklin atas
+  jendela_smin: [250, 900]     # salinitas minimum lapisan menengah
+  # Titik jalur Banda -> Ombai -> Sawu (bujur, lintang) untuk jarak tempuh
+  jalur_banda_sawu:
+    - [128.0, -6.0]
+    - [126.2, -8.0]
+    - [125.0, -8.6]
+    - [122.5, -9.75]
+  # Jalur Pasifik -> Banda (via Selat Makassar & Laut Flores) - LEG TAMBAHAN
+  jalur_pasifik_banda:
+    - [125.5, 4.5]
+    - [119.5, 2.0]
+    - [118.5, -2.5]
+    - [119.0, -6.0]
+    - [123.0, -6.5]
+    - [128.0, -6.0]
+  # Kecepatan rata-rata untuk leg Pasifik->Banda TIDAK dihitung dari data
+  # kelompok ini, jadi berupa ASUMSI. Ganti dengan nilai dari literatur
+  # yang benar-benar kalian baca, dan sebutkan sumbernya di laporan.
+  kecepatan_asumsi_pasifik_banda: 0.2   # m/s
+
+# ---------------------------------------------------------------------
+# Dataset Copernicus Marine (urutan = prioritas). Script 00 mengecek
+# mana yang tersedia; hari yang tidak dicakup dataset pertama diambil
+# dari dataset berikutnya (mis. reprocessed lalu near-real-time).
+# ---------------------------------------------------------------------
+dataset:
+  ostia:
+    variabel: analysed_sst
+    kandidat:
+      - METOFFICE-GLO-SST-L4-REP-OBS-SST
+      - METOFFICE-GLO-SST-L4-NRT-OBS-SST-V2
+  klorofil:
+    variabel: CHL
+    kandidat:
+      - cmems_obs-oc_glo_bgc-plankton_my_l4-gapfree-multi-4km_P1D
+      - cmems_obs-oc_glo_bgc-plankton_myint_l4-gapfree-multi-4km_P1D
+      - cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D
+  glorys_bulanan:
+    variabel: [thetao, so, uo, vo]
+    kandidat:
+      - cmems_mod_glo_phy_my_0.083deg_P1M-m
+      - cmems_mod_glo_phy_myint_0.083deg_P1M-m
+  glorys_harian:
+    variabel: [thetao, so, uo, vo]
+    kandidat:
+      - cmems_mod_glo_phy_my_0.083deg_P1D-m
+      - cmems_mod_glo_phy_myint_0.083deg_P1D-m
+
+# Server ERDDAP untuk MUR (tanpa akun). Dicoba berurutan.
+mur_erddap:
+  dataset_id: jplMURSST41
+  server:
+    - https://erddap.riddc.brown.edu/erddap
+    - https://coastwatch.pfeg.noaa.gov/erddap
+
+indeks_url:
+  dmi: https://psl.noaa.gov/gcos_wgsp/Timeseries/Data/dmi.had.long.data
+  oni: https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
