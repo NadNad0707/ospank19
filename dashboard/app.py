@@ -377,6 +377,9 @@ def teks(p, bawaan=""):
     p = Path(p)
     return p.read_text(encoding="utf-8") if p.exists() else bawaan
 
+def html(s):
+    """Merapatkan HTML: hapus indentasi dan baris kosong agar tidak dibaca sebagai blok kode."""
+    return "\n".join(l.strip() for l in s.splitlines() if l.strip())
 
 def fmt(x, n=1):
     return f"{x:,.{n}f}".replace(",", "§").replace(".", ",").replace("§", ".")
@@ -619,7 +622,7 @@ trs = csv(DN / "transpor_ombai_statistik.csv").iloc[0]
 # 6. HEADER UTAMA
 # ================================================================
 
-st.markdown("""
+st.markdown(html("""
 <div class="hero">
 
     <div style="
@@ -646,7 +649,7 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+"""), unsafe_allow_html=True)
 
 
 tab = st.tabs([
@@ -2024,7 +2027,7 @@ with tab[7]:
 # 15. FOOTER AKHIR DASHBOARD
 # ================================================================
 
-st.markdown("""
+st.markdown(html("""
 <div class="dashboard-footer">
 
     <div style="font-size:32px;margin-bottom:10px;">
@@ -2101,4 +2104,4 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+"""), unsafe_allow_html=True)
