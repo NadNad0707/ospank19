@@ -1,0 +1,100 @@
+# =====================================================================
+#  MASUKAN PREDIKSI B1 (proposal H3) - Kelompok 19, bagian Moke & Nadila
+#  Semua angka masukan berasal dari literatur di bagian 'sumber' (bawah).
+#  Script scripts/prediksi/01_hitung_prediksi.py menghitung prediksi dari
+#  file ini lalu MENGUNCINYA (prediksi/prediksi_terkunci.csv + sidik SHA-256).
+#  JANGAN mengubah file ini setelah dikunci, kecuali disepakati kelompok dan
+#  dicatat sebagai revisi (script 02 akan memberi peringatan jika berubah).
+# =====================================================================
+
+konstanta:
+  omega: 7.2921e-5          # rad/s, laju rotasi Bumi
+  rho_air_laut: 1025.0      # kg/m3
+
+masukan:
+  # ---------- Moke: upwelling & SST/klorofil ----------
+  lintang_pantai_selatan:   {nilai: 10.5, satuan: "derajat LS", sumber: config,
+                             catatan: "pusat kotak pantai selatan Sumba-Sawu-Timor (config.yaml)"}
+  c1_baroklinik:            {nilai: 2.5, min: 2.2, maks: 3.0, satuan: "m/s", sumber: chelton1998,
+                             catatan: "kecepatan fase gelombang gravitasi baroklinik mode-1 di tropis 2,2-3 m/s"}
+  tegangan_angin_juli:      {nilai: 0.10, min: 0.07, maks: 0.13, satuan: "N/m2", sumber: simanjuntak2022,
+                             catatan: "tegangan angin > 0,1 N/m2 pada Juli di pantai selatan Nusa Tenggara; rentang +-30% asumsi kelompok"}
+  bulan_puncak_upwelling:   {nilai: 8, min: 7, maks: 9, satuan: "bulan", sumber: simanjuntak2022,
+                             catatan: "SST minimum & klorofil maksimum pada Agustus (musim timur JJA)"}
+  sst_agustus_pantai:       {nilai: 26.0, min: 25.0, maks: 27.0, satuan: "degC", sumber: simanjuntak2022,
+                             catatan: "SST rendah 25-27 C sepanjang pantai selatan pada JJA; kotak Agustus 25,2-27,0 C"}
+  chl_puncak_agustus:       {nilai: 1.5, min: 0.75, maks: 3.0, satuan: "mg/m3", sumber: simanjuntak2022,
+                             catatan: "> 1,5 mg/m3 pada Agustus di selatan Sumba & Timor; rentang faktor 2 karena beda produk/resolusi & rata-rata kotak"}
+  chl_minimum_februari:     {nilai: 0.17, satuan: "mg/m3", sumber: simanjuntak2022,
+                             catatan: "nilai terendah ~0,17 mg/m3 pada Februari"}
+  anomali_sst_iodpos:       {nilai: -0.8, min: -1.5, maks: -0.3, satuan: "degC", sumber: simanjuntak2022,
+                             catatan: "IOD+ & El Nino 2015: anomali SST JJA hingga -1,5 C; komposit banyak tahun diperkirakan lebih lemah"}
+  anomali_chl_iodpos:       {nilai: 0.5, min: 0.1, maks: 0.5, satuan: "mg/m3", sumber: simanjuntak2022,
+                             catatan: "2015: anomali klorofil positif hingga 0,5 mg/m3"}
+  # ---------- Moke: mixing pasut purnama-perbani ----------
+  amplitudo_msf_sst:        {nilai: 0.10, min: 0.05, maks: 0.16, satuan: "degC", sumber: [susanto2022, ray2019],
+                             catatan: "sinyal SST 14,8 hari ~0,1 C; > 100 mK di selat sempit, hingga ~160 mK di selatan Lombok"}
+  jeda_arus_puncak:         {nilai: 2.7, satuan: "hari", sumber: ray2019,
+                             catatan: "arus M2+S2 puncak ~65 jam setelah syzygy (bulan baru/purnama) di Selat Lombok"}
+  jeda_respons_mixing:      {nilai: 1.5, min: 1.0, maks: 3.0, satuan: "hari", sumber: ray2019,
+                             catatan: "pendinginan oleh mixing tertunda 'satu sampai beberapa hari'"}
+  amplitudo_arus_M2:        {nilai: 9.0524, satuan: "cm/s", sumber: pan2023,
+                             catatan: "mooring INSTANT Celah Timor 1800 m (proksi rasio S2/M2 terdekat Ombai)"}
+  amplitudo_arus_S2:        {nilai: 4.3787, satuan: "cm/s", sumber: pan2023}
+  # ---------- Nadila: Arlindo & massa air ----------
+  transpor_ombai:           {nilai: 4.9, min: 3.4, maks: 6.4, satuan: "Sv", sumber: gordon2010,
+                             catatan: "rata-rata INSTANT 2004-2006 (0-3000 m), ketidakpastian ~30%"}
+  bulan_transpor_maks:      {nilai: 1, satuan: "bulan", sumber: fritz2023,
+                             catatan: "maksimum Januari (OBS -9,3 Sv)"}
+  bulan_transpor_min:       {nilai: [4, 10], satuan: "bulan", sumber: fritz2023,
+                             catatan: "minimum April (-3,4 Sv) dan Oktober (-3,2 Sv)"}
+  lebar_ombai:              {nilai: 37000, satuan: "m", sumber: fritz2023, catatan: "Ombai ~37 km"}
+  kedalaman_efektif_aliran: {nilai: 1150, satuan: "m", sumber: gordon2010,
+                             catatan: "ambang hilir (Selat Sawu) ~1150 m; aliran yang menembus Laut Sawu dianggap di atas ambang ini"}
+  kz_rerata_indonesia:      {nilai: 1.5e-4, min: 1.0e-5, maks: 1.0e-3, satuan: "m2/s", sumber: [kochlarrouy2007, kochlarrouy2015],
+                             catatan: "rata-rata parameterisasi 1,5 cm2/s; rentang: termoklin laut terbuka ~1e-5 hingga dasar lapisan campuran/selat 1e-4..1e-3"}
+  tebal_punuk_smaks:        {nilai: 100, min: 70, maks: 130, satuan: "m", sumber: gordon1994,
+                             catatan: "salinitas maksimum Laut Banda pada 100-200 dbar"}
+  smaks_banda:              {nilai: 34.50, min: 34.40, maks: 34.55, satuan: "psu", sumber: gordon1994,
+                             catatan: "s-maks Laut Banda < 34,55 di semua stasiun"}
+  kedalaman_smaks_banda:    {nilai: 150, min: 100, maks: 200, satuan: "m", sumber: gordon1994}
+
+sumber:
+  chelton1998: >-
+    Chelton, D.B., deSzoeke, R.A., Schlax, M.G., El Naggar, K., Siwertz, N. (1998). Geographical variability of the
+    first baroclinic Rossby radius of deformation. J. Phys. Oceanogr., 28(3), 433-460.
+    https://doi.org/10.1175/1520-0485(1998)028<0433:GVOTFB>2.0.CO;2 | PDF: https://data-ww3.ifremer.fr/BIB/Chelton_etal_JPO1998.pdf
+  simanjuntak2022: >-
+    Simanjuntak, F., Lin, T.-H. (2022). Monsoon effects on chlorophyll-a, sea surface temperature, and Ekman dynamics
+    variability along the southern coast of Lesser Sunda Islands and its relation to ENSO and IOD based on satellite
+    observations. Remote Sensing, 14(7), 1682. https://doi.org/10.3390/rs14071682 (akses terbuka)
+  susanto2022: >-
+    Susanto, R.D., Ray, R.D. (2022). Seasonal and interannual variability of tidal mixing signatures in Indonesian seas
+    from high-resolution sea surface temperature. Remote Sensing, 14(8), 1934. https://doi.org/10.3390/rs14081934 (akses terbuka)
+  ray2019: >-
+    Ray, R.D., Susanto, R.D. (2019). A fortnightly atmospheric 'tide' at Bali caused by oceanic tidal mixing in Lombok
+    Strait. Geoscience Letters, 6, 6. https://doi.org/10.1186/s40562-019-0135-1 (akses terbuka)
+  pan2023: >-
+    Pan, H., Sun, J., Xu, T., Teng, F., Wei, Z. (2023). Seasonal variations of tidal currents in the deep Timor Passage.
+    Frontiers in Marine Science, 10, 1135911. https://doi.org/10.3389/fmars.2023.1135911 (akses terbuka)
+  gordon2010: >-
+    Gordon, A.L., Sprintall, J., Van Aken, H.M., Susanto, D., Wijffels, S., Molcard, R., Ffield, A., Pranowo, W.,
+    Wirasantosa, S. (2010). The Indonesian throughflow during 2004-2006 as observed by the INSTANT program.
+    Dynamics of Atmospheres and Oceans, 50(2), 115-128. https://doi.org/10.1016/j.dynatmoce.2009.12.002 |
+    PDF: https://www2.atmos.umd.edu/~dwi/papers/gordon_dao2010.pdf (angka Ombai di Tabel 1)
+  fritz2023: >-
+    Fritz, M., Mayer, M., Haimberger, L., Winkelbauer, S. (2023). Assessment of Indonesian Throughflow transports from
+    ocean reanalyses with mooring-based observations. Ocean Science, 19, 1203-1223.
+    https://doi.org/10.5194/os-19-1203-2023 (akses terbuka)
+  kochlarrouy2007: >-
+    Koch-Larrouy, A., Madec, G., Bouruet-Aubertot, P., Gerkema, T., Bessieres, L., Molcard, R. (2007). On the
+    transformation of Pacific Water into Indonesian Throughflow Water by internal tidal mixing. Geophys. Res. Lett.,
+    34, L04604. https://doi.org/10.1029/2006GL028405 | terbuka: https://hal.science/hal-00154233
+  kochlarrouy2015: >-
+    Koch-Larrouy, A., Atmadipoera, A., van Beek, P., Madec, G., Aucan, J., Lyard, F., Grelet, J., Souhaut, M. (2015).
+    Estimates of tidal mixing in the Indonesian archipelago from multidisciplinary INDOMIX in-situ data. Deep-Sea
+    Research Part I, 106, 136-153. | ringkasan: https://repository.ipb.ac.id/handle/123456789/79055
+  gordon1994: >-
+    Gordon, A.L., Ffield, A., Ilahude, A.G. (1994). Thermocline of the Flores and Banda Seas. J. Geophys. Res., 99(C9),
+    18235-18242. | PDF: https://www.ldeo.columbia.edu/~agordon/publications/Gordon_etal_Flores_Banda_JGR94.pdf
+  config: "config.yaml kelompok (definisi kotak analisis)"

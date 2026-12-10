@@ -1,0 +1,5 @@
+# Nilai data dari anggota lain untuk prediksi yang tidak dihitung pipeline Moke/Nadila.
+# Setelah diubah, jalankan:  jalankan_prediksi.bat bandingkan
+M6: 2.54     # transpor Ekman Juli (m2/s), rata-rata Selatan Sumba 2,84 / Sawu 2,56 / Timor 2,22 - hasil Raza (ERA5)
+M7: 3.46     # w (m/hari) = M6 / lebar zona dingin x 86400; rata-rata Sumba 4,37 & Sawu 2,55 (Timor dikeluarkan, lebar tidak valid)
+M10: 23.39   # rasio U^3 purnama/perbani, tengah Selat Ombai 8,625 LS, kolom a_harmonik_M2S2 - hasil Azka
