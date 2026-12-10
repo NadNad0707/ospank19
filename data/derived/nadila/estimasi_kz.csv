@@ -1,0 +1,7 @@
+sumber_data,leg,ekstrem,A_hulu_psu,A_hilir_psu,z_ekstrem_hulu_m,z_ekstrem_hilir_m,h_hulu_m,L_km,U_m_per_s,sumber_U,tau_hari,Kz_m2_per_s,Kz_skala_h2_per_tau,keterangan
+GLORYS,banda->sawu,S_maks,0.5396,0.4263,109.7293,109.7293,150.9,748.9,0.3279,Ombai lapisan_0_150m_Sv (GLORYS),26.4,0.0002380745702276666,0.00996501310848666,punuk terkikis
+GLORYS,banda->sawu,S_min,0.0255,0.0,318.1274,266.0403,131.5,748.9,0.0735,Ombai lapisan_150_700m_Sv (GLORYS),117.9,,0.0016984202309750815,punuk hilang di hilir -> Kz minimal >= nilai dgn A_hilir kecil
+GLORYS,pasifik->banda,S_maks,0.573,0.5396,109.7293,109.7293,129.7,2628.5,0.2,ASUMSI config.yaml,152.1,7.772651176332771e-06,0.0012801105761649802,punuk terkikis
+GLORYS,pasifik->banda,S_min,0.0343,0.0255,318.1274,318.1274,103.6,2628.5,0.2,ASUMSI config.yaml,152.1,2.4532848856920374e-05,0.0008173619174487037,punuk terkikis
+Argo,pasifik->banda,S_maks,0.3507,0.2042,112.5,137.5,103.1,2628.5,0.2,ASUMSI config.yaml,152.1,4.4292429542269824e-05,0.0008081127865364935,punuk terkikis
+Argo,pasifik->banda,S_min,0.0341,0.006,337.5,362.5,90.2,2628.5,0.2,ASUMSI config.yaml,152.1,0.000108666534783046,0.000618797293276345,punuk terkikis

@@ -1,0 +1,6 @@
+besaran,rata2_Sv,std_harian_Sv,min_Sv,maks_Sv,luas_penampang_m2,kecepatan_rata2_m_per_s
+total_Sv,5.484,3.284,-3.964,16.032,114772397.0,0.0478
+lapisan_0_150m_Sv,2.686,1.621,-4.976,5.875,8190320.0,0.3279
+lapisan_150_700m_Sv,1.977,2.856,-5.405,9.469,26890239.0,0.0735
+lapisan_700_5000m_Sv,0.822,2.356,-6.769,8.058,79691839.0,0.0103
+bujur=125.000; lintang -9.000..-8.417; tanda: positif = ke barat (keluar Banda),,,,,,
