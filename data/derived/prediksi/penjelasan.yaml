@@ -1,0 +1,159 @@
+# Penjelasan per ID prediksi (mengapa cocok / mengapa meleset).
+# DRAF - baca, pahami, dan sesuaikan dengan kata-kata sendiri sebelum dikumpulkan.
+# Setelah diubah, jalankan:  jalankan_prediksi.bat bandingkan
+
+M1: >-
+  Cocok. Ketiga kotak pantai selatan mencapai SST terendah pada Agustus, akhir musim timur,
+  sama dengan temuan satelit Simanjuntak dan Lin (2022) untuk pantai selatan Nusa Tenggara.
+  Angin tenggara JJA mendorong transpor Ekman menjauhi pantai (di BBS ke kiri arah angin),
+  sehingga air dingin dari bawah naik. Pendinginan terbesar baru tercapai setelah angin
+  bertiup berbulan-bulan, karena itu puncaknya di akhir musim.
+
+M2: >-
+  Cocok. Klorofil maksimum juga terjadi pada Agustus, bersamaan dengan SST minimum, sama seperti
+  Simanjuntak dan Lin (2022). Nutrien
+  yang terangkat oleh upwelling langsung dimanfaatkan fitoplankton, dan respons pada skala
+  bulanan tidak menunjukkan jeda yang terlihat.
+
+M3: >-
+  Cocok. SST minimum kotak pantai 26,2-26,9 C, di dalam rentang 25-27 C dari literatur.
+  Selatan Timor paling hangat (26,9 C), sejalan dengan pendinginan yang paling lemah di sana
+  (lihat M5, M11).
+
+M4: >-
+  Sebagian meleset (3,2-4,8 kali; prediksi 8,8). Literatur memakai nilai titik di dekat pantai,
+  sedangkan kami memakai rata-rata kotak yang ikut mencakup perairan lepas pantai yang lebih
+  miskin. Produk L4 gap-free juga menghaluskan puncak bloom. Pemeriksaan kepekaan QC (ambang
+  spike 5 vs 10 x MAD) hanya mengubah rasio kurang dari 0,1, jadi selisih ini bukan akibat QC.
+
+M5: >-
+  Hanya Selatan P. Sawu yang cocok (87 km, hampir sama dengan R = 94 km), tetapi dari 4 meridian
+  saja. Di Selatan Sumba lebarnya berubah-ubah sepanjang pantai (40-180 km). Angka 56 km adalah
+  median dari 14 meridian di bagian tengah pantai. Di 18 meridian lain (ujung barat dan timur Sumba)
+  pendinginan tidak meluruh dalam jangkauan data (sekitar 220 km), jadi lebarnya tidak bisa diukur.
+  Ini sejalan dengan temuan bahwa musim timur mendinginkan seluruh Laut Sawu, tidak hanya pita
+  pantai. Selatan Timor (17 km) kemungkinan tidak mewakili lebar upwelling: pantai selatan Timor
+  miring timur laut-barat daya sementara profil diambil utara-selatan, dan pendinginan di sana
+  paling lemah (sekitar 0,7 C), sehingga hasil fit kurang andal. Kesimpulan: lebar zona dingin
+  berorde puluhan kilometer, sama orde dengan R, tetapi pengukurannya tidak pasti.
+
+M6: >-
+  Data rata-rata tiga kotak 2,54 m2/s, sedikit di bawah rentang prediksi (2,57-4,77). Per kotak:
+  Selatan Sumba 2,84 (di dalam rentang), Selatan Sawu 2,56 (tepat di batas bawah), Selatan Timor
+  2,22 (di bawah). Transpor ini setara tegangan angin sekitar 0,06-0,08 N/m2, lebih lemah dari
+  0,10 N/m2 yang dipakai di prediksi dari literatur, karena produk angin dan periode yang berbeda
+  (ERA5 rata-rata Juli 2005-2024, hasil Raza). Ketiga kotak dipakai karena data anginnya sama-sama
+  valid. Urutan Sumba > Sawu > Timor sama dengan urutan kekuatan pendinginan dan respons IOD
+  (M5, M11): upwelling terkuat di Selatan Sumba dan terlemah di Selatan Timor.
+
+M7: >-
+  Data 3,46 m/hari (rata-rata Selatan Sumba 4,4 dan Selatan Sawu 2,6), cocok dengan prediksi
+  3,37 m/hari. Dihitung dari transpor Ekman Raza (M6) dibagi lebar zona dingin dari data SST (M5).
+  Karena lebar zona dingin Sumba tidak pasti (lihat M5), w juga tidak pasti, kira-kira faktor 2.
+  Selatan Timor tidak dipakai karena masukannya tidak valid: lebar zona dinginnya (17 km) sudah
+  dinilai tidak andal di M5 dan menghasilkan w sekitar 11 m/hari yang tidak realistis. Jika Timor
+  tetap dimasukkan, rata-rata tiga kotak menjadi sekitar 6,1 m/hari. Artinya air dari bawah naik
+  beberapa meter per hari, sehingga lapisan setebal termoklin atas (sekitar 100 m) dapat terangkat
+  dalam beberapa minggu musim timur.
+
+M8: >-
+  Cocok, di bagian bawah rentang (Ombai 0,069 C; Sumba 0,055 C). Nilai literatur berasal dari
+  SST resolusi tinggi, sedangkan kami memakai OSTIA (0,05 derajat, hasil interpolasi optimal)
+  yang menghaluskan sinyal di selat sempit. MUR (0,01 derajat) tidak dapat diakses dari Indonesia
+  selama pengerjaan, sehingga amplitudo kami kemungkinan lebih kecil dari amplitudo sebenarnya.
+  Sinyal suhu 14,8 hari di Selat Ombai dan Selat Sumba juga pernah tercatat langsung oleh
+  pengukuran in situ (Sprintall dkk., 2003), jadi sinyal ini nyata dan bukan artefak satelit.
+
+M9: >-
+  Meleset sekitar 2 hari (data 6,1-6,7 hari; prediksi 3,7-5,7). Prediksi menganggap SST langsung
+  dingin saat mixing maksimum. Padahal mixing mengatur laju pendinginan (dT/dt), sehingga SST
+  terendah baru tercapai saat pendinginan berhenti, kira-kira seperempat siklus (sekitar 3,7 hari)
+  setelah mixing maksimum. Dengan arus puncak sekitar 2,7 hari setelah bulan baru/purnama, dugaan
+  ini memberi 2,7 + 3,7 = 6,4 hari, cocok dengan data. Penghalusan waktu pada OSTIA ikut menambah jeda.
+
+M10: >-
+  Cocok (data 23,4; prediksi 23,7; selisih 1 persen). Rasio S2/M2 arus di Ombai menurut model
+  pasut Azka (0,48) hampir sama dengan proksi Celah Timor yang kami pakai. Energi pengadukan saat
+  purnama sekitar 23 kali lebih besar daripada saat perbani. Di dalam selat rasionya bervariasi
+  15-38, dan di Selat Sumba hanya 10-12 dengan arus jauh lebih lemah. Ini sejalan dengan puncak
+  spektrum 14,8 hari yang lebih lemah di Selat Sumba.
+
+M11: >-
+  Arah cocok (semua negatif), sebagian besar di dalam rentang (-0,25 s/d -0,54 C). Nilainya lebih
+  kecil daripada kasus 2015 dalam literatur karena komposit merata-ratakan empat tahun dengan
+  kekuatan IOD berbeda. Selatan Timor JJA paling lemah (-0,25 C), konsisten dengan upwelling yang
+  lemah di sana. Keempat tahun IOD+ (2006, 2018, 2019, 2023) juga tahun El Nino, sehingga efek IOD
+  tidak dapat dipisahkan dari ENSO, dan uji-t dengan 4 tahun umumnya belum signifikan (p > 0,05).
+  Korelasi SON dengan DMI selama 20 tahun kuat dan signifikan (r = -0,59 s/d -0,73).
+
+M12: >-
+  Arah cocok (semua positif): klorofil naik sekitar 15-25 persen di Sumba dan P. Sawu pada tahun
+  IOD+, hanya sekitar 4 persen di Selatan Timor saat JJA (di luar rentang). Catatan yang sama
+  seperti M11 berlaku: IOD tercampur ENSO dan sampel kecil. Korelasi dengan DMI signifikan
+  (r = 0,59-0,83).
+
+M13: >-
+  Cocok. Sinyal purnama-perbani di selat jauh lebih kuat pada JJA daripada DJF (Ombai sekitar
+  8 kali, Sumba sekitar 3 kali), dan pada DJF praktis tidak signifikan (p > 0,4). Saat musim timur
+  termoklin dangkal sehingga pengadukan pasut mudah membawa air dingin ke permukaan. Saat musim
+  barat lapisan atas lebih hangat dan tebal, jadi jejak pengadukan di permukaan lemah. Susanto dan
+  Ray (2022) juga menemukan jejak mixing pasut lebih kuat saat musim timur dan menyebut
+  stratifikasi yang lebih kuat di selat keluar Arlindo, termasuk Ombai, sebagai penyebabnya.
+
+N1: >-
+  Cocok. Transpor rata-rata GLORYS 5,5 Sv ke barat, di dalam rentang pengamatan INSTANT
+  (4,9 Sv +- 30 persen), walaupun periodenya berbeda (2005-2024 vs 2004-2006).
+
+N2: >-
+  Praktis cocok. Puncak data jatuh pada Desember (8,0 Sv), sedangkan Januari 7,8 Sv. Selisih
+  keduanya jauh lebih kecil dari simpangan baku antartahun (sekitar 2 Sv), jadi intinya sama:
+  transpor maksimum saat monsun barat (Des-Jan).
+
+N3: >-
+  Cocok persis. Minimum terjadi pada April dan Oktober, yaitu masa peralihan monsun, sama
+  dengan pengamatan mooring yang dirangkum Fritz dkk. (2023). Pada masa peralihan, angin barat
+  di Samudra Hindia memicu gelombang Kelvin yang merambat ke selat keluar dan melemahkan
+  aliran keluar. Fritz dkk. (2023) juga mencatat bahwa reanalisis cenderung meremehkan efek
+  gelombang Kelvin musiman ini, sehingga besar minimum di GLORYS perlu dibaca hati-hati.
+
+N4: >-
+  Meleset karena definisinya berbeda. Data dirata-ratakan ke seluruh penampang model sampai
+  sekitar 3000 m (luas 1,15 x 10^8 m2, lebar model sekitar 65-75 km), sedangkan prediksi memakai
+  lebar 37 km x 1150 m. Aliran sebenarnya terpusat di lapisan atas: 0-150 m bergerak
+  0,33 m/s dan membawa hampir separuh transpor.
+
+N5: >-
+  Meleset karena definisi kecepatan. Data memakai kecepatan lapisan 0-150 m di dalam selat
+  (0,33 m/s) untuk seluruh jalur Banda-Sawu, padahal di cekungan Laut Banda arus jauh lebih
+  lambat. Akibatnya waktu tempuh data (26 hari) terlalu pendek dan Kz pada N7 kemungkinan
+  terlalu besar.
+
+N6: >-
+  Di dalam rentang (data 0,79; prediksi 0,38), tetapi pengikisan menurut GLORYS lebih kecil
+  dari prediksi. Perbandingan dengan Argo menunjukkan GLORYS mengaduk terlalu lemah: dari Pasifik
+  ke Banda, punuk salinitas maksimum menurut Argo tersisa 58 persen, sedangkan menurut GLORYS
+  94 persen. Jadi sisa 0,79 di GLORYS kemungkinan terlalu besar dibanding kenyataan. Catatan:
+  profil Argo di kotak Banda hanya 50 profil dari 3 float pada 2017-2018, sehingga perbandingan
+  ini mewakili periode tersebut, bukan rata-rata 20 tahun.
+
+N7: >-
+  Di dalam rentang dan dekat literatur (2,4 x 10^-4 vs 1,5 x 10^-4 m2/s), tetapi ada dua efek
+  yang berlawanan. Waktu tempuh yang terlalu pendek (N5) membuat Kz terlalu besar, sedangkan
+  pengadukan GLORYS yang terlalu lemah (N6, N8) membuat Kz terlalu kecil. Untuk leg
+  Pasifik-Banda dengan asumsi waktu tempuh yang sama, Kz dari Argo 4-6 kali lebih besar daripada
+  dari GLORYS. Perbandingan ini tidak bergantung pada asumsi kecepatan.
+
+N8: >-
+  GLORYS meleset (34,88; terlalu asin sekitar 0,3), sedangkan Argo cocok (34,55; 50 profil dari
+  3 float, 2017-2018). GLORYS sesuai
+  dengan Argo di pintu masuk Pasifik tetapi terlalu asin di Laut Banda. Artinya model tidak cukup
+  mengikis salinitas maksimum dalam perjalanan, sesuai dengan keterbatasan reanalisis yang tidak
+  memodelkan internal tide secara eksplisit. Koch-Larrouy dkk. (2007) menunjukkan bahwa dengan
+  pengadukan pasut, salinitas maksimum terkikis di sepanjang jalur utama (terutama di ambang
+  Dewakang) dan juga di Laut Halmahera dan Seram, sehingga air asin tidak sampai ke Laut Banda.
+  Karena pengadukan ini kurang di GLORYS, air asin masih tersisa di Banda.
+
+N9: >-
+  Cocok untuk keduanya (GLORYS 131 m, Argo 188 m). Inti salinitas maksimum di Laut Banda berada
+  di termoklin atas, sekitar 100-200 m. Argo sedikit lebih dalam dan profilnya hampir seragam
+  antara 150-350 m (34,55 vs 34,54), tanda bahwa ekstrem salinitas di Banda sudah hampir hilang.
