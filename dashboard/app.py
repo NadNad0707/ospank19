@@ -64,234 +64,570 @@ NAMA_BULAN = {
 
 
 # ================================================================
-# 2. DESAIN VISUAL DASHBOARD
+# 2. DESAIN VISUAL DASHBOARD — DEEP OCEAN SCIENTIFIC
 # ================================================================
 
 CSS = """
 <style>
 
-/* BACKGROUND */
+/* ============================================================
+   GLOBAL BACKGROUND
+   ============================================================ */
+
 .stApp {
     background:
-        radial-gradient(ellipse at 5% 5%,
-        rgba(0,166,166,.10), transparent 35%),
-        radial-gradient(ellipse at 95% 25%,
-        rgba(8,126,139,.09), transparent 35%),
+        radial-gradient(ellipse at 12% 0%,
+            rgba(0, 190, 220, .13), transparent 32%),
+        radial-gradient(ellipse at 92% 18%,
+            rgba(0, 119, 182, .14), transparent 34%),
+        radial-gradient(ellipse at 50% 100%,
+            rgba(0, 166, 166, .08), transparent 40%),
         linear-gradient(145deg,
-        #EAF4F7 0%, #F3F8FA 48%, #E5F1F5 100%);
+            #061522 0%,
+            #091D2B 42%,
+            #0B2433 100%);
+    color: #E4F1F5;
+}
+
+/* Subtle scientific grid texture */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(102, 205, 220, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(102, 205, 220, .08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 .block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
-    max-width: 1450px;
+    position: relative;
+    z-index: 1;
+    padding-top: 1.8rem;
+    padding-bottom: 3.5rem;
+    max-width: 1500px;
 }
 
-/* SIDEBAR */
+/* ============================================================
+   GENERAL TEXT
+   ============================================================ */
+
+.stApp,
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li {
+    color: #D8E8EE;
+}
+
+h1, h2, h3, h4 {
+    color: #EAF7FA !important;
+    font-weight: 750 !important;
+    letter-spacing: -.3px;
+}
+
+h2 {
+    border-bottom: 1px solid rgba(105, 190, 210, .18);
+    padding-bottom: 9px;
+}
+
+h3 {
+    color: #8EDCE8 !important;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #8FAFBC !important;
+    font-size: .82rem;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
 section[data-testid="stSidebar"] {
-    background: linear-gradient(
-        180deg, #073B4C 0%, #07566B 55%, #087E8B 100%
-    );
+    background:
+        radial-gradient(circle at 50% 0%,
+            rgba(0, 190, 220, .15), transparent 35%),
+        linear-gradient(180deg,
+            #071A28 0%,
+            #0A2637 55%,
+            #0B3445 100%);
+    border-right: 1px solid rgba(99, 205, 220, .18);
 }
 
 section[data-testid="stSidebar"] * {
-    color: #F0FAFC;
+    color: #E2F3F7;
 }
 
 section[data-testid="stSidebar"] [data-testid="stSidebarNav"] {
     padding-top: 1rem;
 }
 
-/* HERO HEADER */
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(130, 210, 225, .2);
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #C5DCE4;
+}
+
+/* Sidebar inputs */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+section[data-testid="stSidebar"] [data-baseweb="input"] > div {
+    background: #102F40;
+    border-color: #286075;
+}
+
+/* ============================================================
+   HERO HEADER
+   ============================================================ */
+
 .hero {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     background:
-        radial-gradient(circle at 85% 20%,
-        rgba(144,224,239,.35), transparent 28%),
-        linear-gradient(
-        120deg, #052F42 0%, #07566B 42%,
-        #087E8B 75%, #22A6A1 100%);
-    color: white;
-    padding: 36px 40px;
+        radial-gradient(circle at 78% 18%,
+            rgba(0, 210, 230, .22), transparent 25%),
+        radial-gradient(circle at 95% 100%,
+            rgba(0, 119, 182, .30), transparent 35%),
+        linear-gradient(115deg,
+            #071B2B 0%,
+            #0A3045 42%,
+            #07566B 75%,
+            #087E8B 100%);
+    color: #F4FCFF;
+    padding: 42px 44px;
     border-radius: 22px;
-    margin-bottom: 24px;
-    box-shadow: 0 12px 30px rgba(7,59,76,.20);
-    border: 1px solid rgba(255,255,255,.18);
+    margin-bottom: 26px;
+    border: 1px solid rgba(125, 220, 235, .28);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .10);
 }
 
-.hero:after {
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 390px;
+    height: 390px;
+    right: -100px;
+    top: -190px;
+    border-radius: 50%;
+    border: 1px solid rgba(160, 235, 245, .20);
+    box-shadow:
+        0 0 0 35px rgba(160, 235, 245, .035),
+        0 0 0 75px rgba(160, 235, 245, .025),
+        0 0 0 120px rgba(160, 235, 245, .018);
+}
+
+.hero::after {
     content: "〰";
     position: absolute;
     right: 35px;
-    bottom: -60px;
-    font-size: 180px;
-    color: rgba(255,255,255,.12);
+    bottom: -65px;
+    font-size: 190px;
+    color: rgba(210, 250, 255, .10);
     transform: rotate(-15deg);
+    pointer-events: none;
 }
 
 .hero h1 {
-    color: white;
+    position: relative;
+    color: #FFFFFF !important;
     margin: 0 0 12px 0;
-    font-size: 2.15rem;
-    font-weight: 800;
-    line-height: 1.25;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -.8px;
 }
 
 .hero p {
-    color: #DDF5F5;
+    position: relative;
+    color: #D0EEF3 !important;
     margin: 0;
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
-/* KPI CARDS */
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+
 .kpi {
-    border-radius: 18px;
-    padding: 20px;
-    color: white;
-    min-height: 115px;
-    box-shadow: 0 6px 16px rgba(7,59,76,.13);
-    border: 1px solid rgba(255,255,255,.25);
-    transition: transform .2s ease, box-shadow .2s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    padding: 21px 20px;
+    color: #F4FCFF;
+    min-height: 125px;
+    border: 1px solid rgba(170, 230, 240, .20);
+    box-shadow:
+        0 9px 22px rgba(0, 0, 0, .20),
+        inset 0 1px 0 rgba(255, 255, 255, .10);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.kpi::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -38px;
+    bottom: -55px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, .035);
 }
 
 .kpi:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(7,59,76,.20);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, .28),
+        0 0 18px rgba(0, 190, 220, .12);
 }
 
 .kpi .v {
-    font-size: 2rem;
-    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    font-weight: 850;
     line-height: 1.2;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
 }
 
 .kpi .l {
-    font-size: .86rem;
-    margin-top: 8px;
-    opacity: .95;
-    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+    font-size: .84rem;
+    margin-top: 9px;
+    color: #D5EDF2;
+    line-height: 1.45;
 }
 
-.k1 {background: linear-gradient(135deg,#087E8B,#22A6A1)}
-.k2 {background: linear-gradient(135deg,#21867A,#62B6A5)}
-.k3 {background: linear-gradient(135deg,#D97735,#F4A261)}
-.k4 {background: linear-gradient(135deg,#6256A5,#9585CC)}
+.k1 {
+    background: linear-gradient(135deg, #07566B, #087E8B);
+}
 
-/* INFORMATION CARDS */
+.k2 {
+    background: linear-gradient(135deg, #086B68, #159A91);
+}
+
+.k3 {
+    background: linear-gradient(135deg, #98552C, #C77B3D);
+}
+
+.k4 {
+    background: linear-gradient(135deg, #49447F, #7065AE);
+}
+
+/* ============================================================
+   INFORMATION CARDS
+   ============================================================ */
+
 .card {
-    background: rgba(255,255,255,.82);
-    border-left: 5px solid #087E8B;
+    background: linear-gradient(135deg,
+        rgba(18, 49, 65, .96),
+        rgba(13, 39, 54, .96));
+    border: 1px solid rgba(105, 190, 210, .18);
+    border-left: 4px solid #16B8C8;
     border-radius: 14px;
-    padding: 18px 20px;
+    padding: 19px 21px;
     margin: 10px 0;
-    box-shadow: 0 4px 14px rgba(7,59,76,.07);
+    color: #DCEEF2;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .16);
 }
 
 .verdict {
-    background: linear-gradient(120deg,#9D3545,#D97735);
-    color: white;
-    border-radius: 18px;
-    padding: 22px 26px;
-    font-size: 1.1rem;
-    margin-bottom: 18px;
-    box-shadow: 0 6px 18px rgba(157,53,69,.16);
+    background:
+        radial-gradient(circle at 90% 10%,
+            rgba(255, 255, 255, .12), transparent 30%),
+        linear-gradient(115deg, #762F46, #A94C3C);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 210, 200, .25);
+    border-radius: 17px;
+    padding: 23px 27px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    box-shadow: 0 9px 25px rgba(0, 0, 0, .20);
 }
 
 .verdict b {
-    font-size: 1.9rem;
+    color: #FFFFFF;
+    font-size: 1.85rem;
+}
+
+.verdict i {
+    color: #FFE6DE;
 }
 
 .read {
-    background: rgba(255,255,255,.88);
-    border-left: 5px solid #E9A23B;
+    background: linear-gradient(120deg,
+        rgba(15, 53, 69, .97),
+        rgba(12, 43, 59, .97));
+    border: 1px solid rgba(100, 195, 215, .18);
+    border-left: 4px solid #E9A23B;
     border-radius: 12px;
-    padding: 14px 18px;
-    margin: 10px 0 20px 0;
-    font-size: .95rem;
-    line-height: 1.7;
-    box-shadow: 0 3px 10px rgba(7,59,76,.05);
+    padding: 15px 19px;
+    margin: 12px 0 21px 0;
+    color: #D6EAF0;
+    font-size: .93rem;
+    line-height: 1.75;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .13);
 }
 
-/* TABS */
+.read b {
+    color: #F4C36D;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+
 .stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
-    background: rgba(255,255,255,.55);
-    padding: 7px;
+    background: rgba(12, 38, 53, .90);
+    padding: 8px;
+    border: 1px solid rgba(100, 190, 210, .16);
     border-radius: 14px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: #DDEDF1;
+    background: rgba(26, 67, 84, .78);
+    border: 1px solid rgba(110, 190, 210, .12);
     border-radius: 10px;
-    padding: 10px 17px;
-    color: #164B60;
-    font-weight: 600;
+    padding: 10px 16px;
+    color: #BBD7E0;
+    font-weight: 650;
+    transition: all .2s ease;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: rgba(17, 105, 125, .65);
+    color: #FFFFFF;
 }
 
 .stTabs [aria-selected="true"] {
-    background: #087E8B !important;
-    color: white !important;
+    background: linear-gradient(120deg, #087E8B, #0AA6B5) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(125, 235, 245, .45) !important;
+    box-shadow: 0 3px 13px rgba(0, 166, 181, .22);
 }
 
-.stTabs [aria-selected="true"] p {
-    color: white !important;
+.stTabs [aria-selected="true"] p,
+.stTabs [aria-selected="true"] span {
+    color: #FFFFFF !important;
 }
 
-/* TABLE */
+/* ============================================================
+   INPUTS AND SELECTORS
+   ============================================================ */
+
+.stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="input"] > div,
+.stApp [data-baseweb="textarea"] > div {
+    background: #102D3E;
+    border-color: #28576A;
+    color: #EAF7FA;
+    border-radius: 9px;
+}
+
+.stApp [data-baseweb="select"] input,
+.stApp [data-baseweb="input"] input,
+.stApp textarea {
+    color: #EAF7FA !important;
+}
+
+.stApp [data-baseweb="select"] svg {
+    fill: #9CCBD7;
+}
+
+.stApp [data-testid="stNumberInput"] button {
+    background: #17465A;
+    color: #EAF7FA;
+    border-color: #28576A;
+}
+
+.stApp [data-testid="stSlider"] [role="slider"] {
+    background: #16B8C8;
+    border-color: #B5F5FA;
+}
+
+.stApp [data-testid="stCheckbox"] label,
+.stApp [data-testid="stRadio"] label {
+    color: #D8EAF0;
+}
+
+/* ============================================================
+   DATA TABLES
+   Keep table surface light for readability.
+   ============================================================ */
+
 div[data-testid="stDataFrame"] {
-    background: rgba(255,255,255,.88);
-    border: 1px solid #D3E5EA;
+    background: #F4F8FA;
+    border: 1px solid #A9C8D2;
     border-radius: 12px;
     padding: 5px;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .17);
 }
 
-/* HEADINGS */
-h1, h2, h3 {
-    color: #124B60;
+div[data-testid="stDataFrame"] * {
+    color: #173B4B;
 }
 
-h2, h3 {
-    font-weight: 750;
+/* ============================================================
+   EXPANDERS
+   ============================================================ */
+
+.stApp [data-testid="stExpander"] {
+    background: rgba(15, 45, 61, .82);
+    border: 1px solid rgba(100, 190, 210, .18);
+    border-radius: 12px;
 }
 
-/* FOOTER */
+.stApp [data-testid="stExpander"] summary {
+    color: #DDF1F5;
+    font-weight: 650;
+}
+
+/* ============================================================
+   METRICS
+   ============================================================ */
+
+[data-testid="stMetric"] {
+    background: rgba(15, 48, 65, .85);
+    border: 1px solid rgba(100, 190, 210, .17);
+    border-radius: 13px;
+    padding: 15px 17px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #9FC7D2 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #F1FCFF !important;
+}
+
+/* ============================================================
+   PLOTLY CHART CONTAINERS
+   ============================================================ */
+
+.stPlotlyChart {
+    background: rgba(13, 39, 54, .45);
+    border: 1px solid rgba(100, 190, 210, .13);
+    border-radius: 14px;
+    padding: 5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
 .dashboard-footer {
-    margin-top: 55px;
-    padding: 30px 35px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 58px;
+    padding: 32px 36px;
     border-radius: 20px;
     background:
-        radial-gradient(circle at 90% 10%,
-        rgba(144,224,239,.2), transparent 30%),
-        linear-gradient(120deg,#052F42,#07566B,#087E8B);
-    color: white;
-    box-shadow: 0 8px 25px rgba(7,59,76,.16);
+        radial-gradient(circle at 90% 5%,
+            rgba(0, 190, 220, .18), transparent 30%),
+        linear-gradient(120deg,
+            #061725 0%,
+            #0A3045 55%,
+            #07566B 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(125, 220, 235, .22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
 }
 
 .dashboard-footer h3 {
-    color: white;
+    color: #FFFFFF !important;
     margin: 0 0 8px 0;
 }
 
 .dashboard-footer p {
-    color: #DDF5F5;
+    color: #C7E4EB !important;
     margin: 4px 0;
     font-size: .9rem;
+    line-height: 1.65;
 }
 
 .footer-line {
     height: 1px;
-    background: rgba(255,255,255,.25);
-    margin: 18px 0;
+    background: rgba(160, 225, 235, .22);
+    margin: 19px 0;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #081C29;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #286477;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #16A6B5;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero {
+        padding: 27px 23px;
+        border-radius: 17px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .kpi {
+        padding: 16px;
+        min-height: 110px;
+    }
+
+    .kpi .v {
+        font-size: 1.55rem;
+    }
+
+    .dashboard-footer {
+        padding: 25px 22px;
+    }
 }
 
 </style>
 """
 
 st.markdown(CSS, unsafe_allow_html=True)
-
 
 # ================================================================
 # 3. IDENTITAS SIDEBAR
@@ -477,25 +813,29 @@ def tabel(data, height=None):
             "padding": "9px 12px",
             "border-bottom": "1px solid #DCE9ED",
         })
-        .set_table_styles([
-            {
-                "selector": "th",
-                "props": [
-                    ("text-align", "right"),
-                    ("font-weight", "800"),
-                    ("background-color", "#DCEEF2"),
-                    ("color", "#124B60"),
-                    ("padding", "12px"),
-                ]
-            },
-            {
-                "selector": "td",
-                "props": [
-                    ("text-align", "right"),
-                    ("color", "#234653"),
-                ]
-            }
-        ])
+     .set_table_styles([
+    {
+        "selector": "th",
+        "props": [
+            ("text-align", "right"),
+            ("font-weight", "800"),
+            ("background-color", "#D7EAF0"),
+            ("color", "#10384B"),
+            ("padding", "12px"),
+            ("border-bottom", "2px solid #8AB8C5"),
+        ]
+    },
+    {
+        "selector": "td",
+        "props": [
+            ("text-align", "right"),
+            ("color", "#193D4D"),
+            ("background-color", "#F5F9FA"),
+            ("padding", "9px 12px"),
+            ("border-bottom", "1px solid #D6E5E9"),
+        ]
+    }
+])
     )
 
     kwargs = {
@@ -516,17 +856,88 @@ def tabel(data, height=None):
 
 
 def tema(f, h=420, **kw):
+    """
+    Tema grafik Deep Ocean Scientific.
+    Digunakan untuk grafik deret waktu, scatter, dan bar.
+    Peta tematik tetap menggunakan colorscale ilmiah masing-masing.
+    """
+
     f.update_layout(
-        template="plotly_white",
-        colorway=PAL,
+        template="plotly_dark",
+        colorway=[
+            "#28C7D8",
+            "#F4A261",
+            "#43C6AC",
+            "#F07178",
+            "#A78BFA",
+            "#E9C46A",
+            "#5CC8FF",
+            "#A3BE8C"
+        ],
         height=h,
-        margin=dict(l=10, r=10, t=50, b=10),
-        legend=dict(orientation="h", y=-0.2),
-        font=dict(size=13, color="#234653"),
-        paper_bgcolor="rgba(255,255,255,0)",
-        plot_bgcolor="rgba(255,255,255,.65)",
+        margin=dict(l=15, r=15, t=55, b=15),
+
+        font=dict(
+            family="Arial, sans-serif",
+            size=12,
+            color="#D8EAF0"
+        ),
+
+        title=dict(
+            font=dict(
+                size=17,
+                color="#EAF7FA"
+            ),
+            x=0.02,
+            xanchor="left"
+        ),
+
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#102A3A",
+
+        legend=dict(
+            orientation="h",
+            y=-0.22,
+            x=0,
+            bgcolor="rgba(8, 27, 40, .55)",
+            bordercolor="rgba(120, 190, 210, .16)",
+            borderwidth=1,
+            font=dict(
+                color="#C9E1E8",
+                size=11
+            )
+        ),
+
+        hoverlabel=dict(
+            bgcolor="#0B2637",
+            bordercolor="#28C7D8",
+            font=dict(
+                color="#F1FAFC",
+                size=12
+            )
+        ),
+
+        xaxis=dict(
+            showgrid=True,
+            gridcolor="rgba(160, 205, 220, .12)",
+            zerolinecolor="rgba(160, 205, 220, .25)",
+            linecolor="rgba(160, 205, 220, .25)",
+            tickfont=dict(color="#BBD3DC"),
+            title_font=dict(color="#D8EAF0")
+        ),
+
+        yaxis=dict(
+            showgrid=True,
+            gridcolor="rgba(160, 205, 220, .12)",
+            zerolinecolor="rgba(160, 205, 220, .25)",
+            linecolor="rgba(160, 205, 220, .25)",
+            tickfont=dict(color="#BBD3DC"),
+            title_font=dict(color="#D8EAF0")
+        ),
+
         **kw
     )
+
     return f
 
 
