@@ -1,0 +1,25 @@
+musim,variabel,kotak,label,anom_IODpos,n_IODpos,anom_IODneg,n_IODneg,anom_netral,n_netral,p_IODpos_vs_netral,p_IODneg_vs_netral
+JJA,sst,selat_ombai,Selat Ombai,-0.308,4,0.136,2,0.069,14,0.107,0.908
+JJA,sst,selat_sumba,Selat Sumba,-0.587,4,0.387,2,0.112,14,0.035,0.401
+JJA,sst,sawu_tengah,Laut Sawu tengah,-0.482,4,0.324,2,0.091,14,0.08,0.592
+JJA,sst,pantai_sel_sumba,Selatan Sumba,-0.538,4,0.357,2,0.103,14,0.058,0.57
+JJA,sst,pantai_sel_sawu,Selatan P. Sawu,-0.403,4,0.327,2,0.069,14,0.11,0.673
+JJA,sst,pantai_sel_timor,Selatan Timor,-0.249,4,0.25,2,0.035,14,0.271,0.618
+JJA,chl,selat_ombai,Selat Ombai,0.03,4,0.002,2,-0.009,14,0.186,0.932
+JJA,chl,selat_sumba,Selat Sumba,0.125,4,-0.055,2,-0.028,14,0.017,0.453
+JJA,chl,sawu_tengah,Laut Sawu tengah,0.06,4,-0.044,2,-0.011,14,0.296,0.509
+JJA,chl,pantai_sel_sumba,Selatan Sumba,0.093,4,-0.061,2,-0.018,14,0.144,0.455
+JJA,chl,pantai_sel_sawu,Selatan P. Sawu,0.102,4,-0.07,2,-0.019,14,0.148,0.559
+JJA,chl,pantai_sel_timor,Selatan Timor,0.019,4,-0.016,2,-0.003,14,0.671,0.898
+SON,sst,selat_ombai,Selat Ombai,-0.403,4,0.422,2,0.055,14,0.059,0.464
+SON,sst,selat_sumba,Selat Sumba,-0.334,4,0.409,2,0.037,14,0.073,0.251
+SON,sst,sawu_tengah,Laut Sawu tengah,-0.445,4,0.26,2,0.09,14,0.016,0.683
+SON,sst,pantai_sel_sumba,Selatan Sumba,-0.404,4,0.409,2,0.057,14,0.027,0.429
+SON,sst,pantai_sel_sawu,Selatan P. Sawu,-0.329,4,0.386,2,0.039,14,0.131,0.348
+SON,sst,pantai_sel_timor,Selatan Timor,-0.347,4,0.479,2,0.031,14,0.207,0.346
+SON,chl,selat_ombai,Selat Ombai,0.047,4,-0.06,2,-0.005,14,0.168,0.277
+SON,chl,selat_sumba,Selat Sumba,0.058,4,-0.117,2,0.0,14,0.162,0.002
+SON,chl,sawu_tengah,Laut Sawu tengah,0.07,4,-0.112,2,-0.004,14,0.035,0.148
+SON,chl,pantai_sel_sumba,Selatan Sumba,0.095,4,-0.139,2,-0.007,14,0.128,0.202
+SON,chl,pantai_sel_sawu,Selatan P. Sawu,0.061,4,-0.14,2,0.003,14,0.41,0.005
+SON,chl,pantai_sel_timor,Selatan Timor,0.06,4,-0.085,2,-0.005,14,0.145,0.201

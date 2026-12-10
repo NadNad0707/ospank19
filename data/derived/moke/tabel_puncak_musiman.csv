@@ -1,0 +1,7 @@
+kotak,label,jenis,bulan_sst_min,sst_min_C,bulan_sst_maks,sst_maks_C,amplitudo_sst_C,bulan_chl_maks,chl_maks,bulan_chl_min,chl_min,rasio_chl_maks_min,bulan_sst_di_bawah_rata2_minus_0p5C
+selat_ombai,Selat Ombai,selat,8,27.07,12,29.81,2.74,8,0.34,1,0.199,1.71,"Jul, Agu, Sep"
+selat_sumba,Selat Sumba,selat,8,25.93,3,29.56,3.63,8,0.663,2,0.152,4.38,"Jun, Jul, Agu, Sep"
+sawu_tengah,Laut Sawu tengah,terbuka,8,26.73,12,30.0,3.27,8,0.44,2,0.127,3.45,"Jun, Jul, Agu, Sep"
+pantai_sel_sumba,Selatan Sumba,pantai,8,26.2,12,30.14,3.94,8,0.491,2,0.103,4.75,"Jun, Jul, Agu, Sep"
+pantai_sel_sawu,Selatan P. Sawu,pantai,8,26.43,12,30.11,3.68,8,0.523,2,0.129,4.06,"Jun, Jul, Agu, Sep"
+pantai_sel_timor,Selatan Timor,pantai,8,26.87,12,30.63,3.76,8,0.38,12,0.119,3.18,"Jun, Jul, Agu, Sep"

@@ -1,0 +1,19 @@
+sumber,kotak,label,jenis,musim,amplitudo_MSf_C,hari_terdingin_relatif_purnama,p_value,n_hari,rasio_puncak_spektrum_14_8hari,std_highpass_C
+OSTIA,selat_ombai,Selat Ombai,selat,semua,0.0692,6.1,0.0,7287,1.64,0.282
+OSTIA,selat_ombai,Selat Ombai,selat,JJA,0.0632,6.1,0.013,1840,,0.2467
+OSTIA,selat_ombai,Selat Ombai,selat,DJF,0.0078,-3.0,0.9482,1787,,0.2704
+OSTIA,selat_sumba,Selat Sumba,selat,semua,0.0553,6.7,0.0001,7286,1.17,0.2939
+OSTIA,selat_sumba,Selat Sumba,selat,JJA,0.1154,6.1,0.0,1840,,0.2624
+OSTIA,selat_sumba,Selat Sumba,selat,DJF,0.034,-5.8,0.4047,1786,,0.2845
+OSTIA,sawu_tengah,Laut Sawu tengah,terbuka,semua,0.0346,-4.4,0.0273,7287,0.81,0.2942
+OSTIA,sawu_tengah,Laut Sawu tengah,terbuka,JJA,0.0353,-4.0,0.2472,1840,,0.2417
+OSTIA,sawu_tengah,Laut Sawu tengah,terbuka,DJF,0.0377,-3.2,0.455,1787,,0.3384
+OSTIA,pantai_sel_sumba,Selatan Sumba,pantai,semua,0.0191,-2.6,0.3892,7286,0.96,0.3161
+OSTIA,pantai_sel_sumba,Selatan Sumba,pantai,JJA,0.0085,-0.1,0.9343,1840,,0.262
+OSTIA,pantai_sel_sumba,Selatan Sumba,pantai,DJF,0.0383,-4.4,0.4715,1787,,0.3514
+OSTIA,pantai_sel_sawu,Selatan P. Sawu,pantai,semua,0.0122,-6.5,0.6604,7287,0.86,0.3058
+OSTIA,pantai_sel_sawu,Selatan P. Sawu,pantai,JJA,0.0139,0.3,0.7887,1840,,0.2306
+OSTIA,pantai_sel_sawu,Selatan P. Sawu,pantai,DJF,0.0226,-4.5,0.7915,1787,,0.3717
+OSTIA,pantai_sel_timor,Selatan Timor,pantai,semua,0.0067,-1.5,0.8242,7287,0.8,0.2462
+OSTIA,pantai_sel_timor,Selatan Timor,pantai,JJA,0.014,1.1,0.6542,1840,,0.1731
+OSTIA,pantai_sel_timor,Selatan Timor,pantai,DJF,0.0061,-3.4,0.9641,1787,,0.2532

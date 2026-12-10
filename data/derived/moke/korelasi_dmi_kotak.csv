@@ -1,0 +1,13 @@
+variabel,kotak,label,r_dengan_DMI_SON,p,n_tahun
+sst,selat_ombai,Selat Ombai,-0.622,0.003,20
+sst,selat_sumba,Selat Sumba,-0.704,0.001,20
+sst,sawu_tengah,Laut Sawu tengah,-0.693,0.001,20
+sst,pantai_sel_sumba,Selatan Sumba,-0.726,0.0,20
+sst,pantai_sel_sawu,Selatan P. Sawu,-0.668,0.001,20
+sst,pantai_sel_timor,Selatan Timor,-0.594,0.006,20
+chl,selat_ombai,Selat Ombai,0.591,0.006,20
+chl,selat_sumba,Selat Sumba,0.635,0.003,20
+chl,sawu_tengah,Laut Sawu tengah,0.738,0.0,20
+chl,pantai_sel_sumba,Selatan Sumba,0.826,0.0,20
+chl,pantai_sel_sawu,Selatan P. Sawu,0.702,0.001,20
+chl,pantai_sel_timor,Selatan Timor,0.746,0.0,20
