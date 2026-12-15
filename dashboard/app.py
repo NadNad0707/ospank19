@@ -69,6 +69,8 @@ NAMA_BULAN = {
 
 CSS = """
 <style>
+[client]
+toolbarMode = "minimal"
 
 /* ============================================================
    GLOBAL BACKGROUND
