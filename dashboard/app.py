@@ -69,8 +69,8 @@ NAMA_BULAN = {
 
 CSS = """
 <style>
-[client]
-toolbarMode = "minimal"
+header[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stToolbar"] * { color: #BFE3EA !important; }
 
 /* ============================================================
    GLOBAL BACKGROUND
